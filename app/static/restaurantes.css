@@ -1,0 +1,41 @@
+/* ===== Páginas de Restaurantes (gestão e edição) ===== */
+
+/* Formulários */
+.formulario {
+    background-color: #ffffff;
+    border: 1px solid #e0d6c3;
+    border-radius: 10px;
+    padding: 14px 20px;
+    max-width: 520px;
+}
+
+.formulario input[type="text"],
+.formulario select {
+    width: 100%;
+    padding: 7px 9px;
+    margin-top: 4px;
+    border: 1px solid #bfbfbf;
+    border-radius: 6px;
+    font-size: 1em;
+}
+
+button {
+    padding: 7px 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: #0b4f8a;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover { opacity: 0.85; }
+
+.btn-editar { background-color: #e9b44c; color: #2b2b2b; }
+.btn-apagar { background-color: #c0392b; }
+
+.cancelar {
+    margin-left: 12px;
+    color: #c0392b;
+    font-weight: 600;
+}
