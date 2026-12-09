@@ -1,0 +1,67 @@
+/* ===== Estilo base comum a todas as páginas ===== */
+* { box-sizing: border-box; }
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 24px 40px;
+    background-color: #fdf8f1;
+    color: #2b2b2b;
+    line-height: 1.6;
+}
+
+h1 {
+    color: #0b4f8a;
+    margin-bottom: 4px;
+}
+
+h2, h3 { color: #0b4f8a; }
+
+hr {
+    border: none;
+    border-top: 3px solid #e9b44c;
+    margin: 18px 0;
+}
+
+/* Menu de navegação */
+nav p {
+    background-color: #0b4f8a;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 8px;
+}
+
+nav a {
+    color: #ffe7a8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+nav a:hover { text-decoration: underline; }
+
+nav b { color: #ffffff; }
+
+/* Tabelas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    margin: 12px 0 20px;
+}
+
+th {
+    background-color: #0b4f8a;
+    color: #ffffff;
+    text-align: left;
+}
+
+td, th { border: 1px solid #d6d6d6; }
+
+tbody tr:nth-child(even) { background-color: #f3f7fb; }
+tbody tr:hover { background-color: #fff3d6; }
+
+a { color: #0b4f8a; }
+
+/* Tira o sublinhado dos links que envolvem botões */
+td a { text-decoration: none; }
