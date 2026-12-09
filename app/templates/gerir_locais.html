@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Lisboa - Gerir Locais</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='locais.css') }}">
+</head>
+<body>
+    <h1>Gestão de Locais a Visitar</h1>
+    <nav>
+        <p>
+            <strong>Navegação:</strong> |
+            <a href="{{ url_for('index') }}">Início</a> |
+            <a href="{{ url_for('locais') }}">Locais a Visitar</a> |
+            <a href="{{ url_for('gastronomia') }}">Gastronomia Típica</a> |
+            <a href="{{ url_for('restaurantes') }}">Restaurantes</a> |
+            <b>Gerir Locais</b> |
+        </p>
+    </nav>
+    <hr>
+
+    <h2>Adicionar Novo Local</h2>
+    <form method="POST" class="formulario">
+        <p>Nome: <input type="text" name="nome" required></p>
+        <p>Zona: <input type="text" name="zona" required></p>
+        <p>Tipo:
+            <select name="tipo" required>
+                <option value="Monumento">Monumento</option>
+                <option value="Museu">Museu</option>
+                <option value="Bairro">Bairro</option>
+                <option value="Miradouro">Miradouro</option>
+                <option value="Outro">Outro</option>
+            </select>
+        </p>
+        <p>Descrição: <input type="text" name="descricao" required></p>
+        <button type="submit">Guardar Local</button>
+    </form>
+
+    <hr>
+
+    <h2>Lista de Locais na Base de Dados</h2>
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Zona</th>
+                <th>Tipo</th>
+                <th>Descrição</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for l in locais %}
+            <tr>
+                <td>{{ l.nome }}</td>
+                <td>{{ l.zona }}</td>
+                <td>{{ l.tipo }}</td>
+                <td>{{ l.descricao }}</td>
+                <td>
+                    <a href="{{ url_for('editar_local', id=l.id) }}">
+                        <button type="button" class="btn-editar">Editar</button>
+                    </a>
+                    <form action="{{ url_for('apagar_local', id=l.id) }}" method="POST" style="display:inline;">
+                        <button type="submit" class="btn-apagar">Apagar</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
