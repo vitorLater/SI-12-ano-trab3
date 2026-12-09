@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Lisboa - Gastronomia Típica</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='gastronomia.css') }}">
+</head>
+<body>
+    <h1>Gastronomia Típica</h1>
+    <nav>
+        <p>
+            <strong>Navegação:</strong> |
+            <a href="{{ url_for('index') }}">Início</a> |
+            <a href="{{ url_for('locais') }}">Locais a Visitar</a> |
+            <b>Gastronomia Típica</b> |
+            <a href="{{ url_for('restaurantes') }}">Restaurantes</a> |
+            <a href="{{ url_for('gerir_locais') }}">Gerir Locais</a> |
+        </p>
+    </nav>
+    <hr>
+
+    <h2>Pratos Tradicionais</h2>
+    <ul>
+        <li><strong>Bacalhau à Brás:</strong> bacalhau desfiado com batata palha, cebola e ovo.</li>
+        <li><strong>Sardinhas Assadas:</strong> o prato típico dos Santos Populares em junho.</li>
+        <li><strong>Bifana:</strong> sandes de carne de porco marinada, ideal para um lanche rápido.</li>
+        <li><strong>Caldo Verde:</strong> sopa de couve com batata e uma rodela de chouriço.</li>
+    </ul>
+
+    <h2>Doces e Bebidas</h2>
+    <ul>
+        <li><strong>Pastel de Nata:</strong> o doce mais famoso de Lisboa, melhor ainda com canela.</li>
+        <li><strong>Ginjinha:</strong> licor de ginja servido nas tascas do Rossio.</li>
+    </ul>
+
+    <h2>Guia de Restaurantes</h2>
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Zona</th>
+                <th>Especialidade</th>
+                <th>Gama de Preço</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in restaurantes %}
+            <tr>
+                <td>{{ r.nome }}</td>
+                <td>{{ r.zona }}</td>
+                <td>{{ r.especialidade }}</td>
+                <td>{{ r.preco }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
