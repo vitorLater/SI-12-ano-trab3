@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Local - Guia de Lisboa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='locais.css') }}">
+</head>
+<body>
+    <h1>Editar Local</h1>
+    <hr>
+
+    <form method="POST" class="formulario">
+        <p>Nome: <input type="text" name="nome" value="{{ local.nome }}" required></p>
+        <p>Zona: <input type="text" name="zona" value="{{ local.zona }}" required></p>
+        <p>Tipo:
+            <select name="tipo" required>
+                {% for t in ['Monumento', 'Museu', 'Bairro', 'Miradouro', 'Outro'] %}
+                <option value="{{ t }}" {% if local.tipo == t %}selected{% endif %}>{{ t }}</option>
+                {% endfor %}
+            </select>
+        </p>
+        <p>Descrição: <input type="text" name="descricao" value="{{ local.descricao }}" required></p>
+        <button type="submit">Guardar Alterações</button>
+        <a href="{{ url_for('gerir_locais') }}" class="cancelar">Cancelar</a>
+    </form>
+</body>
+</html>
